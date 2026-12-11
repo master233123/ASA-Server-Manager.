@@ -1,17 +1,26 @@
 // Datos reales desde la API pública de GitHub: última versión, descargas e instalador.
-// Se prueba primero el nombre sin punto (si el repo se renombra) y luego el actual.
-const REPOS = ["master233123/ASA-Server-Manager", "master233123/ASA-Server-Manager."];
+// Prioriza el nombre que coincida con la URL actual para evitar 404 en consola, con respaldo al otro.
+const REPOS = location.pathname.includes("/ASA-Server-Manager./")
+  ? ["master233123/ASA-Server-Manager.", "master233123/ASA-Server-Manager"]
+  : ["master233123/ASA-Server-Manager", "master233123/ASA-Server-Manager."];
 
 const $ = (id) => document.getElementById(id);
 
+function applyRepoLinks(repo) {
+  if ($("footerReleasesLink")) $("footerReleasesLink").href = `https://github.com/${repo}/releases`;
+  if ($("footerIssuesLink")) $("footerIssuesLink").href = `https://github.com/${repo}/issues`;
+}
+
 async function fetchReleases() {
+  let hadError = false;
   for (const repo of REPOS) {
     try {
-      const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=6`, { headers: { Accept: "application/vnd.github+json" } });
-      if (res.ok) return { repo, releases: (await res.json()).filter((r) => !r.draft && !r.prerelease) };
-    } catch (_) { /* siguiente */ }
+      const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, { headers: { Accept: "application/vnd.github+json" } });
+      if (res.ok) return { repo, releases: (await res.json()).filter((r) => !r.draft && !r.prerelease), hadError: false };
+      if (res.status !== 404) hadError = true;
+    } catch (_) { hadError = true; }
   }
-  return { repo: REPOS[0], releases: [] };
+  return { repo: REPOS[0], releases: [], hadError };
 }
 
 function formatBytes(bytes) {
@@ -50,15 +59,19 @@ function installerOf(release) {
 }
 
 async function init() {
-  const { repo, releases } = await fetchReleases();
+  const { repo, releases, hadError } = await fetchReleases();
+  applyRepoLinks(repo);
   const latest = releases[0];
   const list = $("releaseList");
 
   if (!latest) {
-    $("latestVersion").textContent = "Próximamente";
+    $("downloadButton").href = `https://github.com/${repo}/releases/latest`;
+    $("latestVersion").textContent = hadError ? "Ver en GitHub" : "Próximamente";
     $("downloadCount").textContent = "—";
     $("installerSize").textContent = "—";
-    list.innerHTML = '<p class="muted">Aún no hay versiones publicadas.</p>';
+    list.innerHTML = hadError
+      ? `<p class="muted">No se pudieron cargar las notas desde la API de GitHub. Puedes consultarlas en <a href="https://github.com/${repo}/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>`
+      : '<p class="muted">Aún no hay versiones publicadas.</p>';
     return;
   }
 

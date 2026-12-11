@@ -6,8 +6,8 @@
 
 <p align="center">
   Gestor de servidores dedicados de <b>ARK: Survival Ascended</b> para Windows.<br />
-  <a href="https://github.com/master233123/ASA-Server-Manager/releases/latest"><b>Descargar la última versión</b></a> ·
-  <a href="https://master233123.github.io/ASA-Server-Manager/">Web</a> ·
+  <a href="https://github.com/master233123/ASA-Server-Manager./releases/latest"><b>Descargar la última versión</b></a> ·
+  <a href="https://master233123.github.io/ASA-Server-Manager./">Web</a> ·
   <a href="https://discord.gg/hpeDXqcGVt">Discord</a>
 </p>
 
@@ -26,7 +26,7 @@
 
 ## Instalar
 
-1. Descarga `ASA-Server-Manager_x.y.z_x64-setup.exe` desde [Releases](https://github.com/master233123/ASA-Server-Manager/releases/latest).
+1. Descarga `ASA-Server-Manager_x.y.z_x64-setup.exe` desde [Releases](https://github.com/master233123/ASA-Server-Manager./releases/latest).
 2. Ábrelo. Si SmartScreen avisa, pulsa «Más información» y «Ejecutar de todas formas» (el instalador no lleva certificado de pago).
 3. No necesita permisos de administrador. Requiere Windows 10 u 11 de 64 bits.
 
@@ -35,7 +35,7 @@ Si vienes de la versión 0.3 (Electron), tus perfiles y servidores se migran sol
 ## Ayuda
 
 - Dudas y sugerencias: [Discord](https://discord.gg/hpeDXqcGVt)
-- Fallos: [Issues](https://github.com/master233123/ASA-Server-Manager/issues)
+- Fallos: [Issues](https://github.com/master233123/ASA-Server-Manager./issues)
 
 Este repositorio solo contiene los instaladores y la web. El código fuente no es público.
 
