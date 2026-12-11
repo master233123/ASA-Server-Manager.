@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASA Server Manager · Gestor de servidores de ARK: Survival Ascended</title>
+  <meta name="description" content="Instala, configura, reinicia y respalda tus servidores dedicados de ARK: Survival Ascended desde una sola app de escritorio para Windows." />
+  <meta property="og:title" content="ASA Server Manager" />
+  <meta property="og:description" content="Gestor de servidores dedicados de ARK: Survival Ascended para Windows." />
+  <meta property="og:image" content="assets/logo.jpg" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <img src="assets/favicon.png" alt="" width="28" height="28" />
+      <span>ASA Server Manager</span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#novedades">Novedades</a>
+    </nav>
+    <a class="button discord small" href="https://discord.gg/hpeDXqcGVt" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-8l-4 4v-4H5z"/></svg>
+      Únete al Discord
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>Tus servidores de ARK, en orden.</h1>
+        <p class="lead">Instala, configura, reinicia y respalda tus servidores dedicados de ARK: Survival Ascended desde una sola app de escritorio para Windows. Sin tocar un INI a mano.</p>
+        <div class="hero-actions">
+          <a class="button primary" id="downloadButton" href="https://github.com/master233123/ASA-Server-Manager/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+            Descargar para Windows
+          </a>
+          <a class="button discord" href="https://discord.gg/hpeDXqcGVt" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-8l-4 4v-4H5z"/></svg>
+            Discord de la comunidad
+          </a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Última versión</dt><dd id="latestVersion">…</dd></div>
+          <div><dt>Descargas</dt><dd id="downloadCount">…</dd></div>
+          <div><dt>Instalador</dt><dd id="installerSize">…</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-logo">
+        <img src="assets/logo.jpg" alt="Logo de ASA Server Manager: una A con servidores apilados" width="720" height="720" />
+      </figure>
+    </section>
+
+    <section class="shot-band" aria-label="Vista de la app">
+      <img src="assets/app-config.png" alt="Pantalla de configuración de un servidor en ASA Server Manager" loading="lazy" width="1440" height="900" />
+    </section>
+
+    <section class="section" id="funciones">
+      <header class="section-head">
+        <h2>Todo lo que pide un servidor de ASA</h2>
+        <p>Hecho para administradores que llevan uno o varios mapas en su propio PC o en un dedicado con Windows.</p>
+      </header>
+      <div class="features">
+        <article class="feature wide">
+          <h3>Configuración sin miedo a romper los INI</h3>
+          <p>Importa tu GameUserSettings.ini y Game.ini tal como están. Detecta los ajustes conocidos, conserva los de mods y plugins, y al guardar solo cambia las líneas que tocaste. Respeta el formato del archivo y el modo solo lectura, y guarda una copia antes de cada escritura.</p>
+        </article>
+        <article class="feature">
+          <h3>Reinicios programados</h3>
+          <p>Horas de reinicio por día, avisos en el juego antes de apagar, actualización previa y cambio automático entre PvE y PvP.</p>
+        </article>
+        <article class="feature">
+          <h3>Backups automáticos</h3>
+          <p>Copias por intervalo o a una hora fija, antes de cada reinicio, con restauración desde la app.</p>
+        </article>
+        <article class="feature">
+          <h3>Instalación y actualización</h3>
+          <p>Descarga el servidor con SteamCMD y comprueba si hay una build nueva antes de arrancar.</p>
+        </article>
+        <article class="feature">
+          <h3>Clusters</h3>
+          <p>Varios mapas con el mismo ID de cluster, carpeta compartida y bloqueos de subida y bajada.</p>
+        </article>
+        <article class="feature">
+          <h3>Discord</h3>
+          <p>Avisos de inicio, parada, reinicio y backups por webhook o bot, chat del juego y jugadores conectados.</p>
+        </article>
+        <article class="feature">
+          <h3>RCON y diagnóstico</h3>
+          <p>Consola RCON, comprobación de puertos, reglas de firewall con un clic y lectura de logs aunque pesen cientos de MB.</p>
+        </article>
+        <article class="feature">
+          <h3>Ajustes personalizados</h3>
+          <p>Cualquier clave INI sin control propio, con claves repetidas y una nota por fila, escrita en la sección correcta.</p>
+        </article>
+        <article class="feature">
+          <h3>Se actualiza sola</h3>
+          <p>Avisa cuando hay versión nueva y la instala con firma verificada. Tus servidores siguen en marcha mientras tanto.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="capturas">
+      <header class="section-head">
+        <h2>Capturas</h2>
+        <p>Datos de ejemplo. La app usa el arte del mapa de cada servidor como fondo.</p>
+      </header>
+      <div class="gallery">
+        <button class="shot" data-full="assets/app-overview.png"><img src="assets/app-overview.png" alt="Panel principal con el estado del servidor" loading="lazy" /><span>Panel</span></button>
+        <button class="shot" data-full="assets/app-operation.png"><img src="assets/app-operation.png" alt="Operación: reinicios programados y jugadores" loading="lazy" /><span>Operación</span></button>
+        <button class="shot" data-full="assets/app-backups.png"><img src="assets/app-backups.png" alt="Backups automáticos y restauración" loading="lazy" /><span>Backups</span></button>
+        <button class="shot" data-full="assets/app-discord.png"><img src="assets/app-discord.png" alt="Integración con Discord" loading="lazy" /><span>Discord</span></button>
+      </div>
+    </section>
+
+    <section class="section install" id="instalar">
+      <header class="section-head">
+        <h2>Instalar</h2>
+        <p>Windows 10 u 11 de 64 bits. No hace falta permiso de administrador.</p>
+      </header>
+      <ol class="steps">
+        <li><strong>Descarga el instalador.</strong> Pulsa «Descargar para Windows»: siempre es la última versión publicada en GitHub.</li>
+        <li><strong>Ábrelo.</strong> Si Windows SmartScreen avisa, pulsa «Más información» y «Ejecutar de todas formas». El instalador no está firmado con un certificado de pago.</li>
+        <li><strong>Añade tu servidor.</strong> Elige la carpeta de un servidor ya instalado para importar su configuración, o deja que la app lo descargue con SteamCMD.</li>
+        <li><strong>Listo.</strong> A partir de ahí la app te avisa de cada actualización.</li>
+      </ol>
+      <p class="note">¿Vienes de la versión 0.3 (Electron)? Al abrir la 0.4 se migran tus perfiles y servidores automáticamente. Los datos originales no se modifican.</p>
+    </section>
+
+    <section class="section" id="novedades">
+      <header class="section-head">
+        <h2>Novedades</h2>
+        <p>Las notas de las últimas versiones, directamente desde GitHub.</p>
+      </header>
+      <div class="releases" id="releaseList">
+        <p class="muted">Cargando versiones…</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>¿Dudas, ideas o un fallo?</h2>
+      <p>En el Discord respondemos preguntas, recogemos sugerencias y avisamos de cada versión.</p>
+      <a class="button discord" href="https://discord.gg/hpeDXqcGVt" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-8l-4 4v-4H5z"/></svg>
+        Entrar al Discord
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="assets/favicon.png" alt="" width="24" height="24" />
+      <span>ASA Server Manager</span>
+    </div>
+    <nav aria-label="Enlaces">
+      <a href="https://discord.gg/hpeDXqcGVt" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/master233123/ASA-Server-Manager/releases" target="_blank" rel="noopener">Todas las versiones</a>
+      <a href="https://github.com/master233123/ASA-Server-Manager/issues" target="_blank" rel="noopener">Informar de un fallo</a>
+    </nav>
+    <p class="legal">Proyecto independiente, sin relación con Studio Wildcard ni Snail Games. ARK: Survival Ascended es una marca de sus respectivos dueños.</p>
+  </footer>
+
+  <dialog class="viewer" id="viewer">
+    <img alt="" id="viewerImage" />
+    <button class="viewer-close" id="viewerClose" aria-label="Cerrar">×</button>
+  </dialog>
+
+  <script src="site.js"></script>
+</body>
+</html>

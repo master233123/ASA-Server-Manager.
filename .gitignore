@@ -1,0 +1,18 @@
+# Este repo es solo distribucion: README y web (docs/).
+# Los instaladores van en GitHub Releases, no en git.
+*.exe
+*.msi
+*.sig
+*.zip
+latest.json
+
+# Nunca: claves ni codigo fuente
+*.key
+*.key.pub
+claves/
+src/
+src-tauri/
+ui/
+node_modules/
+target/
+.env
