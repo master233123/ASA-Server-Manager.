@@ -178,3 +178,9 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   html { scroll-behavior: auto; }
   .shot img, .button { transition: none; }
 }
+
+/* Selector de idioma */
+.lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-input); overflow: hidden; margin-right: 10px; }
+.lang-switch button { background: transparent; color: var(--ash); border: 0; padding: 6px 10px; font: 600 12px/1 var(--text); cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--accent-wash); color: var(--bone); }
+.lang-switch button:hover { color: var(--bone); }
